@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>to부정사 용법 vs 전치사 to — 50문제</title>
-<meta name="claude:search" content="초등 6학년~중학교 1학년 수준의 영어 문법 연습 문제 50개. 각 문장의 밑줄 친 to가 to부정사의 명사적·형용사적·부사적 용법인지 전치사 to인지 객관식으로 고르고, 해석은 직접 써 봅니다. 사역동사와 지각동사 문장이 포함되며, 채점은 객관식만 하고 해설과 예시 해석을 보여 줍니다.">
+<title>to부정사 · it 용법 문법 연습</title>
+<meta name="claude:search" content="초등 6학년~중학교 1학년 수준의 영어 문법 연습 문제집. 탭 1은 밑줄 친 to가 to부정사의 명사적·형용사적·부사적 용법인지 전치사 to인지 고르는 50문제(해석 직접 쓰기 포함, 사역·지각동사 문장 포함), 탭 2는 밑줄 친 it이 그것(대명사)·비인칭주어·가주어 중 무엇인지 고르는 30문제입니다. 객관식만 채점하고 해설과 예시 해석을 보여 줍니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
@@ -67,26 +67,24 @@
   dialog{border:1px solid var(--line);border-radius:14px;padding:20px;max-width:340px;font:inherit;color:var(--ink)}
   dialog::backdrop{background:rgba(0,0,0,.3)}
   dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  .tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;width:fit-content;max-width:100%;margin:18px 0 0;flex-wrap:wrap}
+  .tabs button{border:0;background:transparent;padding:10px 16px;border-radius:9px;cursor:pointer;font:inherit;font-size:15px;color:var(--muted);min-height:44px}
+  .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
   @media print{.dock,.guide{display:none}.q{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="index.html">← 영어 단어 학습실</a>
-  <h1>to부정사 용법 vs 전치사 to · 50문제</h1>
-  <p>밑줄 친 <b>to</b>가 무엇인지 고르고(객관식), 문장 해석을 직접 써 보세요(주관식). 채점은 객관식만 합니다.</p>
+  <h1>to부정사 · it 용법 문법 연습</h1>
+  <p id="intro"></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-set="to">to 용법 · 50문제</button>
+    <button role="tab" data-set="it">it 용법 · 30문제</button>
+  </div>
 </header>
 <main id="main">
-  <section class="guide">
-    <h2>먼저 알아두기</h2>
-    <ul>
-      <li><b>명사적 용법</b> — "~하는 것, ~하기". 문장의 주어·목적어·보어 자리. <i>I want <u>to eat</u>.</i></li>
-      <li><b>형용사적 용법</b> — "~할, ~하는". 앞의 명사를 꾸밈. <i>homework <u>to do</u></i></li>
-      <li><b>부사적 용법</b> — "~하기 위해(목적), ~해서(감정의 원인), ~해서 결국 …하다(결과), ~하다니(판단 근거), ~하기에(형용사 수식)".</li>
-      <li><b>전치사 to</b> — 뒤에 <b>명사/대명사/동명사(-ing)</b>가 옴. "~에게, ~로, ~까지". <i>go <u>to</u> school</i></li>
-      <li><b>사역동사</b>(make, have, let)·<b>지각동사</b>(see, watch, hear, feel)는 목적어 뒤에 <b>to 없는 동사원형</b>을 씁니다. help는 원형/to부정사 둘 다 가능. <i>Mom made me <b>clean</b> my room.</i> (○) / made me <s>to clean</s> (×)</li>
-    </ul>
-  </section>
+  <section class="guide" id="guide"></section>
   <section class="score" id="score" aria-live="polite"></section>
   <div id="list"></div>
 </main>
@@ -102,13 +100,13 @@
 
 <dialog id="dlg"><div id="dlgMsg"></div><div class="row"><button class="btn" id="dlgNo">취소</button><button class="btn primary" id="dlgYes">확인</button></div></dialog>
 <script>
+{
 function ask(msg){return new Promise(res=>{const d=document.getElementById('dlg');document.getElementById('dlgMsg').textContent=msg;
   const done=v=>{d.close();res(v);};document.getElementById('dlgYes').onclick=()=>done(true);document.getElementById('dlgNo').onclick=()=>done(false);
   d.oncancel=()=>res(false);d.showModal();});}
-const LABELS = {N:'명사적 용법', A:'형용사적 용법', D:'부사적 용법', P:'전치사 to'};
-const ORDER = ['N','A','D','P'];
-// s: 문장([to]가 밑줄 대상), a: 정답, t: 예시 해석, e: 해설, g: 사역/지각 표시
-const DATA = [
+
+// s: 문장([to]/[it]가 밑줄 대상), a: 정답, t: 예시 해석, e: 해설, g: 태그
+const TO_DATA = [
   // 명사적
   {s:'I want [to] eat pizza for lunch.', a:'N', t:'나는 점심으로 피자를 먹고 싶다.', e:'want의 목적어("먹는 것을") → 명사적 용법'},
   {s:'My dream is [to] be a teacher.', a:'N', t:'내 꿈은 선생님이 되는 것이다.', e:'be동사 뒤 보어("되는 것") → 명사적 용법'},
@@ -165,118 +163,178 @@ const DATA = [
   {s:'I felt the house shake, so I ran [to] the door.', a:'P', g:'지각동사', t:'나는 집이 흔들리는 것을 느껴서 문으로 달려갔다.', e:'뒤에 명사 the door → 전치사("~로"). 지각동사 feel(felt) + 목적어 + 동사원형(shake).'},
 ];
 
-// 고정된 순서로 섞기(매번 같은 순서 → 출력/비교가 쉬움)
+const IT_DATA = [
+  // 그것 (대명사)
+  {s:'I have a new bag. [It] is blue.', a:'T', t:'나는 새 가방이 있다. 그것은 파란색이다.', e:'It = a new bag(앞에 나온 명사) → 그것'},
+  {s:'Look at the cat! [It] is so cute.', a:'T', t:'저 고양이 좀 봐! 정말 귀엽다.', e:'It = the cat → 그것'},
+  {s:'I lost my pencil. Did you see [it]?', a:'T', t:'나 연필을 잃어버렸어. 너 그거 봤니?', e:'it = my pencil(목적어 자리) → 그것'},
+  {s:'This is my bike. I ride [it] every day.', a:'T', t:'이것은 내 자전거야. 나는 그것을 매일 타.', e:'it = my bike → 그것'},
+  {s:'"What is this?" "[It] is a map."', a:'T', t:'"이건 뭐야?" "그건 지도야."', e:'It = this(묻는 물건) → 그것'},
+  {s:'The soup is not hot. [It] is cold now.', a:'T', t:'수프가 뜨겁지 않아. 그것은 이제 식었어.', e:'cold가 있어도 날씨가 아니라 It = the soup → 그것. 앞 문장을 꼭 보세요!'},
+  {s:'I read the book. [It] was very fun.', a:'T', t:'나는 그 책을 읽었다. 그것은 아주 재미있었다.', e:'It = the book → 그것'},
+  {s:'Where is my phone? I can\'t find [it].', a:'T', t:'내 휴대폰 어디 있지? 그것을 못 찾겠어.', e:'it = my phone → 그것'},
+  {s:'My mom made a cake. [It] tastes great.', a:'T', t:'엄마가 케이크를 만드셨다. 그것은 맛이 아주 좋다.', e:'It = a cake → 그것'},
+  {s:'We have a dog. [It] has long ears.', a:'T', t:'우리는 개를 키운다. 그 개는 귀가 길다.', e:'It = a dog → 그것'},
+  // 비인칭주어
+  {s:'[It] is seven o\'clock now.', a:'W', g:'시간', t:'지금은 7시다.', e:'시간을 나타냄 → 비인칭주어 (해석하지 않음)'},
+  {s:'What time is [it]?', a:'W', g:'시간', t:'몇 시야?', e:'시간을 묻는 문장 → 비인칭주어'},
+  {s:'[It] is time to go home.', a:'W', g:'시간', t:'집에 갈 시간이다.', e:'to가 있지만 가주어가 아니에요! "to go home은 시간이다"가 말이 안 되죠. to go는 time을 꾸미는 형용사적 용법, It은 시간 → 비인칭주어'},
+  {s:'[It] is May 5th today.', a:'W', g:'날짜', t:'오늘은 5월 5일이다.', e:'날짜를 나타냄 → 비인칭주어'},
+  {s:'[It] is Friday today.', a:'W', g:'요일', t:'오늘은 금요일이다.', e:'요일을 나타냄 → 비인칭주어'},
+  {s:'[It] is summer in Korea now.', a:'W', g:'계절', t:'지금 한국은 여름이다.', e:'계절을 나타냄 → 비인칭주어'},
+  {s:'[It] is raining outside.', a:'W', g:'날씨', t:'밖에 비가 오고 있다.', e:'날씨를 나타냄 → 비인칭주어'},
+  {s:'[It] is very windy today.', a:'W', g:'날씨', t:'오늘은 바람이 많이 분다.', e:'날씨를 나타냄 → 비인칭주어'},
+  {s:'[It] is two kilometers from here to the park.', a:'W', g:'거리', t:'여기서 공원까지는 2킬로미터이다.', e:'거리를 나타냄 → 비인칭주어'},
+  {s:'[It] is dark in the room.', a:'W', g:'명암', t:'방 안이 어둡다.', e:'밝고 어두움(명암)을 나타냄 → 비인칭주어'},
+  // 가주어
+  {s:'[It] is fun to play soccer.', a:'F', t:'축구를 하는 것은 재미있다.', e:'진짜 주어는 to play soccer → It은 가주어 (해석하지 않음)'},
+  {s:'[It] is hard to get up early.', a:'F', t:'일찍 일어나는 것은 어렵다.', e:'진짜 주어는 to get up early → 가주어'},
+  {s:'[It] is important to drink water.', a:'F', t:'물을 마시는 것은 중요하다.', e:'진짜 주어는 to drink water → 가주어'},
+  {s:'[It] is not easy to learn Chinese.', a:'F', t:'중국어를 배우는 것은 쉽지 않다.', e:'진짜 주어는 to learn Chinese → 가주어'},
+  {s:'[It] is good to help your friends.', a:'F', t:'친구를 돕는 것은 좋은 일이다.', e:'진짜 주어는 to help your friends → 가주어'},
+  {s:'[It] is dangerous to swim in this river.', a:'F', t:'이 강에서 수영하는 것은 위험하다.', e:'진짜 주어는 to swim in this river → 가주어'},
+  {s:'[It] was exciting to ride a roller coaster.', a:'F', t:'롤러코스터를 타는 것은 신났다.', e:'진짜 주어는 to ride a roller coaster → 가주어'},
+  {s:'Is [it] okay to sit here?', a:'F', t:'여기 앉아도 괜찮나요?', e:'의문문이어도 진짜 주어는 to sit here → 가주어'},
+  {s:'[It] is nice to meet you.', a:'F', t:'만나서 반가워.', e:'진짜 주어는 to meet you("너를 만나는 것은 좋다") → 가주어'},
+  {s:'[It] is boring to wait for the bus.', a:'F', t:'버스를 기다리는 것은 지루하다.', e:'진짜 주어는 to wait for the bus → 가주어'},
+];
+
+const SETS = {
+  to:{key:'to-infinitive-50-v1', seed:20261209, data:TO_DATA, translate:true,
+    labels:{N:'명사적 용법', A:'형용사적 용법', D:'부사적 용법', P:'전치사 to'}, order:['N','A','D','P'],
+    intro:'밑줄 친 <b>to</b>가 무엇인지 고르고(객관식), 문장 해석을 직접 써 보세요(주관식). 채점은 객관식만 합니다.',
+    guide:`<h2>먼저 알아두기</h2><ul>
+      <li><b>명사적 용법</b> — "~하는 것, ~하기". 문장의 주어·목적어·보어 자리. <i>I want <u>to eat</u>.</i></li>
+      <li><b>형용사적 용법</b> — "~할, ~하는". 앞의 명사를 꾸밈. <i>homework <u>to do</u></i></li>
+      <li><b>부사적 용법</b> — "~하기 위해(목적), ~해서(감정의 원인), ~해서 결국 …하다(결과), ~하다니(판단 근거), ~하기에(형용사 수식)".</li>
+      <li><b>전치사 to</b> — 뒤에 <b>명사/대명사/동명사(-ing)</b>가 옴. "~에게, ~로, ~까지". <i>go <u>to</u> school</i></li>
+      <li><b>사역동사</b>(make, have, let)·<b>지각동사</b>(see, watch, hear, feel)는 목적어 뒤에 <b>to 없는 동사원형</b>을 씁니다. help는 원형/to부정사 둘 다 가능. <i>Mom made me <b>clean</b> my room.</i> (○) / made me <s>to clean</s> (×)</li></ul>`},
+  it:{key:'it-usage-30-v1', seed:20261210, data:IT_DATA, translate:false,
+    labels:{T:'그것 (대명사)', W:'비인칭주어', F:'가주어'}, order:['T','W','F'],
+    intro:'밑줄 친 <b>it</b>이 무엇인지 고르세요(객관식). 채점 후 해설과 예시 해석을 볼 수 있어요.',
+    guide:`<h2>먼저 알아두기</h2><ul>
+      <li><b>그것 (대명사)</b> — 앞에 나온 물건·동물을 가리킴. "그것"으로 해석. <i>I have a bag. <u>It</u> is blue.</i></li>
+      <li><b>비인칭주어</b> — <b>시간·날짜·요일·계절·날씨·거리·명암</b>을 말할 때. 해석하지 않음. <i><u>It</u> is Monday.</i> / <i><u>It</u> is raining.</i></li>
+      <li><b>가주어</b> — 진짜 주어(to부정사)가 길어서 뒤로 보내고 그 자리에 It을 씀. 해석하지 않음. <i><u>It</u> is fun <b>to swim</b>.</i> = To swim is fun.</li>
+      <li>헷갈리면 <b>to ~를 It 자리에 넣어 보세요</b>. 말이 되면 가주어, 안 되면 다른 용법이에요. 앞 문장에 가리키는 물건이 있으면 "그것"!</li></ul>`},
+};
+
 function seeded(seed){return()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}}
-const rnd = seeded(20261209);
-const QS = DATA.map((d,i)=>({...d,id:i}));
-for(let i=QS.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[QS[i],QS[j]]=[QS[j],QS[i]];}
+for(const k in SETS){
+  const S=SETS[k], rnd=seeded(S.seed);
+  S.qs=S.data.map((d,i)=>({...d,id:i}));
+  for(let i=S.qs.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[S.qs[i],S.qs[j]]=[S.qs[j],S.qs[i]];}
+  S.state={ans:{},tr:{},graded:false};
+  try{ S.state=JSON.parse(localStorage.getItem(S.key)||'null')||S.state; }catch(e){}
+  S.state.tr=S.state.tr||{};
+}
 
-const KEY = 'to-infinitive-50-v1';
-let state = {ans:{},tr:{},graded:false};
-try{ state = JSON.parse(localStorage.getItem(KEY)||'null') || state; }catch(e){}
-const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const list=$('list');
+let cur='to', S=SETS.to;
+const save=()=>{ try{ localStorage.setItem(S.key, JSON.stringify(S.state)); }catch(e){} };
 
-const esc = s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const list = document.getElementById('list');
-
-list.innerHTML = QS.map((q,n)=>`
+function build(){
+  $('intro').innerHTML=S.intro; $('guide').innerHTML=S.guide;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.set===cur));
+  document.body.classList.remove('only-wrong'); $('wrongOnly').textContent='틀린 문제만 보기';
+  list.innerHTML=S.qs.map((q,n)=>`
   <article class="q" id="q${q.id}">
     <div class="q-head">
       <span class="num">${n+1}.</span>
-      <span class="sent">${esc(q.s).replace(/\[(to|To)\]/,'<u>$1</u>')}</span>
-      ${q.g?`<span class="tag">${q.g}</span>`:''}
+      <span class="sent">${esc(q.s).replace(/\[(\w+)\]/,'<u>$1</u>')}</span>
+      ${q.g&&cur==='to'?`<span class="tag">${q.g}</span>`:''}
     </div>
     <div class="opts" role="radiogroup" aria-label="${n+1}번 용법">
-      ${ORDER.map(k=>`<label data-k="${k}"><input type="radio" name="r${q.id}" value="${k}">${LABELS[k]}</label>`).join('')}
+      ${S.order.map(k=>`<label data-k="${k}"><input type="radio" name="r${q.id}" value="${k}">${S.labels[k]}</label>`).join('')}
     </div>
-    <div class="tr-label">해석 (직접 쓰기 · 채점하지 않음)</div>
-    <textarea class="tr" rows="1" data-id="${q.id}" placeholder="문장을 우리말로 해석해 보세요"></textarea>
+    ${S.translate?`<div class="tr-label">해석 (직접 쓰기 · 채점하지 않음)</div>
+    <textarea class="tr" rows="1" data-id="${q.id}" placeholder="문장을 우리말로 해석해 보세요"></textarea>`:''}
     <div class="fb">
       <div class="res"></div>
-      <div class="ex">${esc(q.e)}</div>
+      <div class="ex">${q.g&&cur==='it'?`[${q.g}] `:''}${esc(q.e)}</div>
       <div class="model"><span>예시 해석</span>${esc(q.t)}</div>
     </div>
   </article>`).join('');
+  S.qs.forEach(q=>{
+    const a=S.state.ans[q.id];
+    if(a){const r=list.querySelector(`input[name=r${q.id}][value=${a}]`); if(r) r.checked=true;}
+    const t=list.querySelector(`textarea[data-id="${q.id}"]`); if(t&&S.state.tr[q.id]) t.value=S.state.tr[q.id];
+  });
+  render();
+}
 
-// 상태 복원
-QS.forEach(q=>{
-  if(state.ans[q.id]){const r=list.querySelector(`input[name=r${q.id}][value=${state.ans[q.id]}]`); if(r) r.checked=true;}
-  if(state.tr[q.id]) list.querySelector(`textarea[data-id="${q.id}"]`).value = state.tr[q.id];
-});
-
-list.addEventListener('change', e=>{
+list.addEventListener('change',e=>{
   if(e.target.type!=='radio') return;
-  if(state.graded){ // 채점 후에는 답 변경 불가
+  const id=e.target.name.slice(1);
+  if(S.state.graded){ // 채점 후에는 답 변경 불가
     e.target.checked=false;
-    const prev = state.ans[e.target.name.slice(1)];
+    const prev=S.state.ans[id];
     if(prev) list.querySelector(`input[name=${e.target.name}][value=${prev}]`).checked=true;
     return;
   }
-  state.ans[e.target.name.slice(1)] = e.target.value; save(); updateProgress();
+  S.state.ans[id]=e.target.value; save(); updateProgress();
 });
-list.addEventListener('input', e=>{
+list.addEventListener('input',e=>{
   if(!e.target.classList.contains('tr')) return;
-  state.tr[e.target.dataset.id] = e.target.value; save();
+  S.state.tr[e.target.dataset.id]=e.target.value; save();
 });
 
-function updateProgress(){
-  const done = Object.keys(state.ans).length;
-  document.getElementById('progress').innerHTML = state.graded
-    ? `채점 완료 · <b>${score().right}</b> / ${QS.length}`
-    : `객관식 <b>${done}</b> / ${QS.length} 답함`;
-}
 function score(){
-  let right=0; const by={N:[0,0],A:[0,0],D:[0,0],P:[0,0]};
-  QS.forEach(q=>{by[q.a][1]++; if(state.ans[q.id]===q.a){right++;by[q.a][0]++;}});
+  let right=0; const by={}; S.order.forEach(k=>by[k]=[0,0]);
+  S.qs.forEach(q=>{by[q.a][1]++; if(S.state.ans[q.id]===q.a){right++;by[q.a][0]++;}});
   return {right,by};
 }
+function updateProgress(){
+  const n=S.qs.length;
+  $('progress').innerHTML=S.state.graded ? `채점 완료 · <b>${score().right}</b> / ${n}` : `객관식 <b>${Object.keys(S.state.ans).length}</b> / ${n} 답함`;
+}
 function render(){
-  document.body.classList.toggle('graded', state.graded);
-  QS.forEach(q=>{
-    const el = document.getElementById('q'+q.id);
-    el.classList.toggle('graded', state.graded);
+  const st=S.state, L=S.labels;
+  S.qs.forEach(q=>{
+    const el=$('q'+q.id);
+    el.classList.toggle('graded',st.graded);
     el.classList.remove('right','wrong');
     el.querySelectorAll('label').forEach(l=>l.classList.remove('correct'));
-    if(!state.graded) return;
-    const ok = state.ans[q.id]===q.a;
+    if(!st.graded) return;
+    const ok=st.ans[q.id]===q.a;
     el.classList.add(ok?'right':'wrong');
     el.querySelector(`label[data-k=${q.a}]`).classList.add('correct');
-    el.querySelector('.res').textContent = ok ? `정답! ${LABELS[q.a]}`
-      : `오답 — 정답: ${LABELS[q.a]}${state.ans[q.id]?` (내 답: ${LABELS[state.ans[q.id]]})`:' (답하지 않음)'}`;
+    el.querySelector('.res').textContent = ok ? `정답! ${L[q.a]}`
+      : `오답 — 정답: ${L[q.a]}${st.ans[q.id]?` (내 답: ${L[st.ans[q.id]]})`:' (답하지 않음)'}`;
   });
-  const sc = document.getElementById('score');
-  document.getElementById('wrongOnly').hidden = !state.graded;
-  document.getElementById('grade').hidden = state.graded;
-  if(state.graded){
-    const {right,by} = score();
-    sc.innerHTML = `<div class="big">${right} / ${QS.length}점</div>
-      <div>객관식만 채점했습니다. 해석은 각 문제의 예시 해석과 비교해 스스로 확인해 보세요.</div>
-      <table>${ORDER.map(k=>`<tr><td>${LABELS[k]}</td><td><b>${by[k][0]}</b> / ${by[k][1]}</td></tr>`).join('')}</table>`;
+  const sc=$('score');
+  $('wrongOnly').hidden=!st.graded; $('grade').hidden=st.graded;
+  if(st.graded){
+    const {right,by}=score();
+    sc.innerHTML=`<div class="big">${right} / ${S.qs.length}점</div>
+      <div>${S.translate?'객관식만 채점했습니다. 해석은 각 문제의 예시 해석과 비교해 스스로 확인해 보세요.':'틀린 문제는 해설을 꼭 읽어 보세요.'}</div>
+      <table>${S.order.map(k=>`<tr><td>${L[k]}</td><td><b>${by[k][0]}</b> / ${by[k][1]}</td></tr>`).join('')}</table>`;
     sc.classList.add('show');
   } else sc.classList.remove('show');
   updateProgress();
 }
 
-document.getElementById('grade').onclick = async ()=>{
-  const left = QS.length - Object.keys(state.ans).length;
+$('grade').onclick=async()=>{
+  const left=S.qs.length-Object.keys(S.state.ans).length;
   if(left && !await ask(`아직 ${left}문제를 고르지 않았어요. 그래도 채점할까요?`)) return;
-  state.graded = true; save(); render();
-  document.getElementById('score').scrollIntoView({behavior:'smooth'});
+  S.state.graded=true; save(); render();
+  $('score').scrollIntoView({behavior:'smooth'});
 };
-document.getElementById('reset').onclick = async ()=>{
-  if(!await ask('답과 해석을 모두 지우고 처음부터 다시 풀까요?')) return;
-  state = {ans:{},tr:{},graded:false}; save();
-  list.querySelectorAll('input').forEach(i=>i.checked=false);
-  list.querySelectorAll('textarea').forEach(t=>t.value='');
-  document.body.classList.remove('only-wrong');
-  document.getElementById('wrongOnly').textContent='틀린 문제만 보기';
-  render(); window.scrollTo({top:0});
+$('reset').onclick=async()=>{
+  if(!await ask(S.translate?'답과 해석을 모두 지우고 처음부터 다시 풀까요?':'답을 모두 지우고 처음부터 다시 풀까요?')) return;
+  S.state={ans:{},tr:{},graded:false}; save(); build(); window.scrollTo({top:0});
 };
-document.getElementById('wrongOnly').onclick = e=>{
-  const on = document.body.classList.toggle('only-wrong');
-  e.target.textContent = on ? '전체 문제 보기' : '틀린 문제만 보기';
+$('wrongOnly').onclick=e=>{
+  const on=document.body.classList.toggle('only-wrong');
+  e.target.textContent=on?'전체 문제 보기':'틀린 문제만 보기';
 };
-render();
+function show(k){ cur=SETS[k]?k:'to'; S=SETS[cur]; build(); }
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.set; });
+window.addEventListener('hashchange',()=>{ show(location.hash.slice(1)); window.scrollTo({top:0}); });
+show(location.hash.slice(1));
+}
 </script>
 </body>
 </html>
