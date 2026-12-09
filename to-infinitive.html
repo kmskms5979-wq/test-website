@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>to부정사 용법 vs 전치사 to — 50문제</title>
+<meta name="claude:search" content="초등 6학년~중학교 1학년 수준의 영어 문법 연습 문제 50개. 각 문장의 밑줄 친 to가 to부정사의 명사적·형용사적·부사적 용법인지 전치사 to인지 객관식으로 고르고, 해석은 직접 써 봅니다. 사역동사와 지각동사 문장이 포함되며, 채점은 객관식만 하고 해설과 예시 해석을 보여 줍니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --muted:#6b6f76; --line:#e4e0d8;
+    --accent:#2f6f5e; --accent-soft:#e3efe9; --warn:#b4532a; --warn-soft:#fbeee7; --ok:#2f7d4f; --ok-soft:#e6f3ea;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55}
+  header{max-width:820px;margin:0 auto;padding:40px 20px 8px}
+  header h1{margin:0;font-size:26px;letter-spacing:-.02em}
+  header p{margin:6px 0 0;color:var(--muted);font-size:15px}
+  main{max-width:820px;margin:0 auto;padding:0 20px 120px}
+  .guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0;font-size:14px}
+  .guide h2{font-size:15px;margin:0 0 8px}
+  .guide ul{margin:0;padding-left:18px}
+  .guide li{margin:3px 0}
+  .guide b{color:var(--accent)}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+  .q.right{border-color:var(--ok);background:linear-gradient(var(--ok-soft),var(--card) 60px)}
+  .q.wrong{border-color:var(--warn);background:linear-gradient(var(--warn-soft),var(--card) 60px)}
+  .q-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .num{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:28px}
+  .sent{font-size:18px;font-weight:500}
+  .sent u{text-decoration:none;font-weight:800;color:var(--accent);border-bottom:3px solid var(--accent);padding:0 1px}
+  .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:#f1ece2;color:#7a5b2b;white-space:nowrap}
+  .opts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+  .opts label{border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;user-select:none;background:#fff}
+  .opts input{position:absolute;opacity:0;pointer-events:none}
+  .opts label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fff}
+  .opts label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+  .opts label.correct{box-shadow:0 0 0 2px var(--ok) inset}
+  .graded .opts label{cursor:default}
+  .tr{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;min-height:40px}
+  .tr:focus{outline:none;border-color:var(--accent)}
+  .tr-label{font-size:12px;color:var(--muted);margin-bottom:4px}
+  .fb{display:none;margin-top:10px;font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
+  .graded .fb{display:block}
+  .fb .res{font-weight:700}
+  .right .fb .res{color:var(--ok)}
+  .wrong .fb .res{color:var(--warn)}
+  .fb .ex{color:var(--muted);margin-top:4px}
+  .fb .model{margin-top:4px}
+  .fb .model span{color:var(--muted);font-size:12px;margin-right:6px}
+  .dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-top:1px solid var(--line)}
+  .dock-in{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .progress{font-size:14px;color:var(--muted);flex:1;min-width:140px}
+  .progress b{color:var(--ink)}
+  .btn{border:1px solid var(--line);background:#fff;padding:9px 14px;border-radius:10px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .btn:hover{border-color:var(--accent)}
+  .btn[hidden]{display:none}
+  .score{background:var(--card);border:2px solid var(--accent);border-radius:14px;padding:16px 18px;margin:18px 0;display:none}
+  .score.show{display:block}
+  .score .big{font-size:28px;font-weight:800;color:var(--accent)}
+  .score table{border-collapse:collapse;margin-top:8px;font-size:14px}
+  .score td{padding:3px 14px 3px 0}
+  .only-wrong .q.right{display:none}
+  a.back{color:var(--accent);font-size:14px}
+  dialog{border:1px solid var(--line);border-radius:14px;padding:20px;max-width:340px;font:inherit;color:var(--ink)}
+  dialog::backdrop{background:rgba(0,0,0,.3)}
+  dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+  @media print{.dock,.guide{display:none}.q{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← 영어 단어 학습실</a>
+  <h1>to부정사 용법 vs 전치사 to · 50문제</h1>
+  <p>밑줄 친 <b>to</b>가 무엇인지 고르고(객관식), 문장 해석을 직접 써 보세요(주관식). 채점은 객관식만 합니다.</p>
+</header>
+<main id="main">
+  <section class="guide">
+    <h2>먼저 알아두기</h2>
+    <ul>
+      <li><b>명사적 용법</b> — "~하는 것, ~하기". 문장의 주어·목적어·보어 자리. <i>I want <u>to eat</u>.</i></li>
+      <li><b>형용사적 용법</b> — "~할, ~하는". 앞의 명사를 꾸밈. <i>homework <u>to do</u></i></li>
+      <li><b>부사적 용법</b> — "~하기 위해(목적), ~해서(감정의 원인), ~해서 결국 …하다(결과), ~하다니(판단 근거), ~하기에(형용사 수식)".</li>
+      <li><b>전치사 to</b> — 뒤에 <b>명사/대명사/동명사(-ing)</b>가 옴. "~에게, ~로, ~까지". <i>go <u>to</u> school</i></li>
+      <li><b>사역동사</b>(make, have, let)·<b>지각동사</b>(see, watch, hear, feel)는 목적어 뒤에 <b>to 없는 동사원형</b>을 씁니다. help는 원형/to부정사 둘 다 가능. <i>Mom made me <b>clean</b> my room.</i> (○) / made me <s>to clean</s> (×)</li>
+    </ul>
+  </section>
+  <section class="score" id="score" aria-live="polite"></section>
+  <div id="list"></div>
+</main>
+
+<div class="dock">
+  <div class="dock-in">
+    <div class="progress" id="progress"></div>
+    <button class="btn" id="wrongOnly" hidden>틀린 문제만 보기</button>
+    <button class="btn" id="reset">처음부터 다시</button>
+    <button class="btn primary" id="grade">채점하기</button>
+  </div>
+</div>
+
+<dialog id="dlg"><div id="dlgMsg"></div><div class="row"><button class="btn" id="dlgNo">취소</button><button class="btn primary" id="dlgYes">확인</button></div></dialog>
+<script>
+function ask(msg){return new Promise(res=>{const d=document.getElementById('dlg');document.getElementById('dlgMsg').textContent=msg;
+  const done=v=>{d.close();res(v);};document.getElementById('dlgYes').onclick=()=>done(true);document.getElementById('dlgNo').onclick=()=>done(false);
+  d.oncancel=()=>res(false);d.showModal();});}
+const LABELS = {N:'명사적 용법', A:'형용사적 용법', D:'부사적 용법', P:'전치사 to'};
+const ORDER = ['N','A','D','P'];
+// s: 문장([to]가 밑줄 대상), a: 정답, t: 예시 해석, e: 해설, g: 사역/지각 표시
+const DATA = [
+  // 명사적
+  {s:'I want [to] eat pizza for lunch.', a:'N', t:'나는 점심으로 피자를 먹고 싶다.', e:'want의 목적어("먹는 것을") → 명사적 용법'},
+  {s:'My dream is [to] be a teacher.', a:'N', t:'내 꿈은 선생님이 되는 것이다.', e:'be동사 뒤 보어("되는 것") → 명사적 용법'},
+  {s:'[To] swim in the sea is fun.', a:'N', t:'바다에서 수영하는 것은 재미있다.', e:'문장의 주어("수영하는 것은") → 명사적 용법'},
+  {s:'She likes [to] draw pictures.', a:'N', t:'그녀는 그림 그리는 것을 좋아한다.', e:'likes의 목적어 → 명사적 용법'},
+  {s:'It is easy [to] make a sandwich.', a:'N', t:'샌드위치를 만드는 것은 쉽다.', e:'가주어 It, 진주어 to make ~ → 명사적 용법'},
+  {s:'We decided [to] visit our grandma.', a:'N', t:'우리는 할머니 댁을 방문하기로 결정했다.', e:'decided의 목적어 → 명사적 용법'},
+  {s:'He hopes [to] win the race.', a:'N', t:'그는 경주에서 이기기를 바란다.', e:'hopes의 목적어 → 명사적 용법'},
+  {s:'My plan is [to] read ten books this summer.', a:'N', t:'내 계획은 이번 여름에 책 열 권을 읽는 것이다.', e:'be동사 뒤 보어 → 명사적 용법'},
+  {s:'I want [to] watch my little brother play soccer.', a:'N', g:'지각동사', t:'나는 내 남동생이 축구하는 것을 보고 싶다.', e:'want의 목적어 → 명사적 용법. 지각동사 watch + 목적어(my little brother) + 동사원형(play).'},
+  {s:'I learned [to] ride a bike last year.', a:'N', t:'나는 작년에 자전거 타는 것을 배웠다.', e:'learned의 목적어 → 명사적 용법'},
+  {s:'It is important [to] help others.', a:'N', t:'다른 사람들을 돕는 것은 중요하다.', e:'가주어 It, 진주어 to help ~ → 명사적 용법'},
+  {s:'She wants [to] see her friends dance on the stage.', a:'N', g:'지각동사', t:'그녀는 친구들이 무대에서 춤추는 것을 보고 싶어 한다.', e:'wants의 목적어 → 명사적 용법. 지각동사 see + 목적어 + 동사원형(dance).'},
+  {s:'Don\'t forget [to] bring your umbrella.', a:'N', t:'우산 가져오는 것을 잊지 마.', e:'forget의 목적어 → 명사적 용법'},
+  // 형용사적
+  {s:'I have a lot of homework [to] do.', a:'A', t:'나는 해야 할 숙제가 많다.', e:'명사 homework를 꾸밈("해야 할") → 형용사적 용법'},
+  {s:'Give me something [to] drink.', a:'A', t:'나에게 마실 것을 좀 줘.', e:'something을 꾸밈("마실") → 형용사적 용법'},
+  {s:'There are many places [to] visit in Seoul.', a:'A', t:'서울에는 방문할 곳이 많다.', e:'places를 꾸밈("방문할") → 형용사적 용법'},
+  {s:'She has no friends [to] play with.', a:'A', t:'그녀는 함께 놀 친구가 없다.', e:'friends를 꾸밈("함께 놀") → 형용사적 용법'},
+  {s:'It\'s time [to] go to bed.', a:'A', t:'잘 시간이다.', e:'time을 꾸밈("갈 시간") → 형용사적 용법. 뒤의 to bed의 to는 전치사!'},
+  {s:'I need a pen [to] write with.', a:'A', t:'나는 가지고 쓸 펜이 필요하다.', e:'a pen을 꾸밈("가지고 쓸") → 형용사적 용법'},
+  {s:'He was the first person [to] come to school.', a:'A', t:'그는 학교에 온 첫 번째 사람이었다.', e:'the first person을 꾸밈("온 첫 번째 사람") → 형용사적 용법. 뒤의 to school은 전치사.'},
+  {s:'Do you have time [to] talk?', a:'A', t:'너 이야기할 시간 있어?', e:'time을 꾸밈("이야기할") → 형용사적 용법'},
+  {s:'This is a good book [to] read.', a:'A', t:'이것은 읽기 좋은 책이다.', e:'a good book을 꾸밈("읽을") → 형용사적 용법'},
+  {s:'We have a lot of games [to] play today.', a:'A', t:'우리는 오늘 할 게임이 많다.', e:'games를 꾸밈("할") → 형용사적 용법'},
+  {s:'Mom had me buy some bread [to] eat for breakfast.', a:'A', g:'사역동사', t:'엄마는 내게 아침으로 먹을 빵을 좀 사 오게 하셨다.', e:'bread를 꾸밈("먹을") → 형용사적 용법. 사역동사 have + 목적어(me) + 동사원형(buy).'},
+  {s:'There is nothing [to] worry about.', a:'A', t:'걱정할 것이 하나도 없다.', e:'nothing을 꾸밈("걱정할") → 형용사적 용법'},
+  // 부사적
+  {s:'I went to the store [to] buy milk.', a:'D', t:'나는 우유를 사기 위해 가게에 갔다.', e:'목적("사기 위해") → 부사적 용법. 앞의 to the store는 전치사!'},
+  {s:'She studies hard [to] pass the test.', a:'D', t:'그녀는 시험에 통과하기 위해 열심히 공부한다.', e:'목적("통과하기 위해") → 부사적 용법'},
+  {s:'I am happy [to] see you.', a:'D', t:'너를 만나서 기뻐.', e:'감정의 원인("만나서") → 부사적 용법'},
+  {s:'He grew up [to] be a doctor.', a:'D', t:'그는 자라서 의사가 되었다.', e:'결과("자라서 ~가 되었다") → 부사적 용법'},
+  {s:'This question is easy [to] answer.', a:'D', t:'이 질문은 대답하기 쉽다.', e:'형용사 easy를 꾸밈("대답하기에") → 부사적 용법'},
+  {s:'We were sad [to] hear the news.', a:'D', t:'우리는 그 소식을 듣고 슬펐다.', e:'감정의 원인("듣고/들어서") → 부사적 용법'},
+  {s:'I got up early [to] catch the bus.', a:'D', t:'나는 버스를 타기 위해 일찍 일어났다.', e:'목적("타기 위해") → 부사적 용법'},
+  {s:'She must be kind [to] help the old man.', a:'D', t:'그 할아버지를 돕다니 그녀는 친절한 게 틀림없다.', e:'판단의 근거("돕다니") → 부사적 용법'},
+  {s:'My teacher let us go home early [to] rest.', a:'D', g:'사역동사', t:'선생님은 우리가 쉬도록 일찍 집에 가게 해 주셨다.', e:'목적("쉬기 위해") → 부사적 용법. 사역동사 let + 목적어(us) + 동사원형(go).'},
+  {s:'I saw him run fast [to] catch the bus.', a:'D', g:'지각동사', t:'나는 그가 버스를 타려고 빨리 달리는 것을 보았다.', e:'목적("타려고") → 부사적 용법. 지각동사 see(saw) + 목적어(him) + 동사원형(run).'},
+  {s:'He was surprised [to] get a letter from Tom.', a:'D', t:'그는 Tom에게서 편지를 받고 놀랐다.', e:'감정의 원인("받고") → 부사적 용법'},
+  {s:'Mom made me wear a coat [to] stay warm.', a:'D', g:'사역동사', t:'엄마는 내가 따뜻하게 지내도록 코트를 입게 하셨다.', e:'목적("따뜻하게 지내기 위해") → 부사적 용법. 사역동사 make(made) + 목적어(me) + 동사원형(wear).'},
+  {s:'I saved money [to] buy a new bike.', a:'D', t:'나는 새 자전거를 사기 위해 돈을 모았다.', e:'목적("사기 위해") → 부사적 용법'},
+  // 전치사
+  {s:'I go [to] school by bus.', a:'P', t:'나는 버스를 타고 학교에 간다.', e:'뒤에 명사 school → 전치사("~에")'},
+  {s:'She gave a present [to] her mom.', a:'P', t:'그녀는 엄마에게 선물을 드렸다.', e:'뒤에 명사 her mom → 전치사("~에게")'},
+  {s:'Let\'s listen [to] music together.', a:'P', t:'같이 음악을 듣자.', e:'listen to + 명사(music) → 전치사'},
+  {s:'I walked from my house [to] the park.', a:'P', t:'나는 우리 집에서 공원까지 걸어갔다.', e:'from A to B("A에서 B까지"), 뒤에 명사 → 전치사'},
+  {s:'He sent a letter [to] his friend.', a:'P', t:'그는 친구에게 편지를 보냈다.', e:'뒤에 명사 his friend → 전치사("~에게")'},
+  {s:'I look forward [to] seeing you.', a:'P', t:'나는 너를 만나기를 기대하고 있어.', e:'look forward to 뒤에는 동명사(-ing)! 동사원형이 아니므로 전치사.'},
+  {s:'My dad helped me move the box [to] my room.', a:'P', g:'준사역동사', t:'아빠는 내가 상자를 내 방으로 옮기는 것을 도와주셨다.', e:'뒤에 명사 my room → 전치사("~로"). help + 목적어(me) + 동사원형(move).'},
+  {s:'I heard my sister sing a song [to] the baby.', a:'P', g:'지각동사', t:'나는 언니(누나)가 아기에게 노래를 불러 주는 것을 들었다.', e:'뒤에 명사 the baby → 전치사("~에게"). 지각동사 hear(heard) + 목적어 + 동사원형(sing).'},
+  {s:'We watched the birds fly [to] the tree.', a:'P', g:'지각동사', t:'우리는 새들이 나무로 날아가는 것을 지켜보았다.', e:'뒤에 명사 the tree → 전치사("~로"). 지각동사 watch + 목적어 + 동사원형(fly).'},
+  {s:'The store is open from 9 [to] 6.', a:'P', t:'그 가게는 9시부터 6시까지 연다.', e:'from A to B, 뒤에 숫자(명사) → 전치사("~까지")'},
+  {s:'Say hello [to] your parents.', a:'P', t:'너의 부모님께 안부 전해 줘.', e:'뒤에 명사 your parents → 전치사("~에게")'},
+  {s:'I felt the house shake, so I ran [to] the door.', a:'P', g:'지각동사', t:'나는 집이 흔들리는 것을 느껴서 문으로 달려갔다.', e:'뒤에 명사 the door → 전치사("~로"). 지각동사 feel(felt) + 목적어 + 동사원형(shake).'},
+];
+
+// 고정된 순서로 섞기(매번 같은 순서 → 출력/비교가 쉬움)
+function seeded(seed){return()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}}
+const rnd = seeded(20261209);
+const QS = DATA.map((d,i)=>({...d,id:i}));
+for(let i=QS.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[QS[i],QS[j]]=[QS[j],QS[i]];}
+
+const KEY = 'to-infinitive-50-v1';
+let state = {ans:{},tr:{},graded:false};
+try{ state = JSON.parse(localStorage.getItem(KEY)||'null') || state; }catch(e){}
+const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} };
+
+const esc = s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const list = document.getElementById('list');
+
+list.innerHTML = QS.map((q,n)=>`
+  <article class="q" id="q${q.id}">
+    <div class="q-head">
+      <span class="num">${n+1}.</span>
+      <span class="sent">${esc(q.s).replace(/\[(to|To)\]/,'<u>$1</u>')}</span>
+      ${q.g?`<span class="tag">${q.g}</span>`:''}
+    </div>
+    <div class="opts" role="radiogroup" aria-label="${n+1}번 용법">
+      ${ORDER.map(k=>`<label data-k="${k}"><input type="radio" name="r${q.id}" value="${k}">${LABELS[k]}</label>`).join('')}
+    </div>
+    <div class="tr-label">해석 (직접 쓰기 · 채점하지 않음)</div>
+    <textarea class="tr" rows="1" data-id="${q.id}" placeholder="문장을 우리말로 해석해 보세요"></textarea>
+    <div class="fb">
+      <div class="res"></div>
+      <div class="ex">${esc(q.e)}</div>
+      <div class="model"><span>예시 해석</span>${esc(q.t)}</div>
+    </div>
+  </article>`).join('');
+
+// 상태 복원
+QS.forEach(q=>{
+  if(state.ans[q.id]){const r=list.querySelector(`input[name=r${q.id}][value=${state.ans[q.id]}]`); if(r) r.checked=true;}
+  if(state.tr[q.id]) list.querySelector(`textarea[data-id="${q.id}"]`).value = state.tr[q.id];
+});
+
+list.addEventListener('change', e=>{
+  if(e.target.type!=='radio') return;
+  if(state.graded){ // 채점 후에는 답 변경 불가
+    e.target.checked=false;
+    const prev = state.ans[e.target.name.slice(1)];
+    if(prev) list.querySelector(`input[name=${e.target.name}][value=${prev}]`).checked=true;
+    return;
+  }
+  state.ans[e.target.name.slice(1)] = e.target.value; save(); updateProgress();
+});
+list.addEventListener('input', e=>{
+  if(!e.target.classList.contains('tr')) return;
+  state.tr[e.target.dataset.id] = e.target.value; save();
+});
+
+function updateProgress(){
+  const done = Object.keys(state.ans).length;
+  document.getElementById('progress').innerHTML = state.graded
+    ? `채점 완료 · <b>${score().right}</b> / ${QS.length}`
+    : `객관식 <b>${done}</b> / ${QS.length} 답함`;
+}
+function score(){
+  let right=0; const by={N:[0,0],A:[0,0],D:[0,0],P:[0,0]};
+  QS.forEach(q=>{by[q.a][1]++; if(state.ans[q.id]===q.a){right++;by[q.a][0]++;}});
+  return {right,by};
+}
+function render(){
+  document.body.classList.toggle('graded', state.graded);
+  QS.forEach(q=>{
+    const el = document.getElementById('q'+q.id);
+    el.classList.toggle('graded', state.graded);
+    el.classList.remove('right','wrong');
+    el.querySelectorAll('label').forEach(l=>l.classList.remove('correct'));
+    if(!state.graded) return;
+    const ok = state.ans[q.id]===q.a;
+    el.classList.add(ok?'right':'wrong');
+    el.querySelector(`label[data-k=${q.a}]`).classList.add('correct');
+    el.querySelector('.res').textContent = ok ? `정답! ${LABELS[q.a]}`
+      : `오답 — 정답: ${LABELS[q.a]}${state.ans[q.id]?` (내 답: ${LABELS[state.ans[q.id]]})`:' (답하지 않음)'}`;
+  });
+  const sc = document.getElementById('score');
+  document.getElementById('wrongOnly').hidden = !state.graded;
+  document.getElementById('grade').hidden = state.graded;
+  if(state.graded){
+    const {right,by} = score();
+    sc.innerHTML = `<div class="big">${right} / ${QS.length}점</div>
+      <div>객관식만 채점했습니다. 해석은 각 문제의 예시 해석과 비교해 스스로 확인해 보세요.</div>
+      <table>${ORDER.map(k=>`<tr><td>${LABELS[k]}</td><td><b>${by[k][0]}</b> / ${by[k][1]}</td></tr>`).join('')}</table>`;
+    sc.classList.add('show');
+  } else sc.classList.remove('show');
+  updateProgress();
+}
+
+document.getElementById('grade').onclick = async ()=>{
+  const left = QS.length - Object.keys(state.ans).length;
+  if(left && !await ask(`아직 ${left}문제를 고르지 않았어요. 그래도 채점할까요?`)) return;
+  state.graded = true; save(); render();
+  document.getElementById('score').scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('reset').onclick = async ()=>{
+  if(!await ask('답과 해석을 모두 지우고 처음부터 다시 풀까요?')) return;
+  state = {ans:{},tr:{},graded:false}; save();
+  list.querySelectorAll('input').forEach(i=>i.checked=false);
+  list.querySelectorAll('textarea').forEach(t=>t.value='');
+  document.body.classList.remove('only-wrong');
+  document.getElementById('wrongOnly').textContent='틀린 문제만 보기';
+  render(); window.scrollTo({top:0});
+};
+document.getElementById('wrongOnly').onclick = e=>{
+  const on = document.body.classList.toggle('only-wrong');
+  e.target.textContent = on ? '전체 문제 보기' : '틀린 문제만 보기';
+};
+render();
+</script>
+</body>
+</html>
