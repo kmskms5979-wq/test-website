@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>to부정사 · it 용법 문법 연습</title>
-<meta name="claude:search" content="초등 6학년~중학교 1학년 수준의 영어 문법 연습 문제집. 탭 1은 밑줄 친 to가 to부정사의 명사적·형용사적·부사적 용법인지 전치사 to인지 고르는 50문제(해석 직접 쓰기 포함, 사역·지각동사 문장 포함), 탭 2는 밑줄 친 it이 그것(대명사)·비인칭주어·가주어 중 무엇인지 고르는 30문제입니다. 객관식만 채점하고 해설과 예시 해석을 보여 줍니다.">
+<title>영어 문법 연습</title>
+<meta name="claude:search" content="초등 6학년~중학교 1학년 수준의 영어 문법 연습 문제집. 탭마다 to부정사 용법·전치사 to 구별 50문제, it 용법(그것·비인칭주어·가주어) 30문제, 관사·복수형/3인칭 단수 s·es·시제를 섞은 한국어→영어 영작 100문제(모범 답안 보기), 같은 내용의 객관식 50문제가 있습니다. 객관식은 채점하고 해설을 보여 줍니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
 <style>
@@ -70,17 +70,26 @@
   .tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;width:fit-content;max-width:100%;margin:18px 0 0;flex-wrap:wrap}
   .tabs button{border:0;background:transparent;padding:10px 16px;border-radius:9px;cursor:pointer;font:inherit;font-size:15px;color:var(--muted);min-height:44px}
   .tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);font-weight:700}
+  .ko{font-size:18px;font-weight:600}
+  .hint{font-size:13px;color:var(--muted);margin:2px 0 8px}
+  .ans{margin-top:8px;font-size:14px}
+  .ans summary{cursor:pointer;color:var(--accent);font-weight:600;min-height:32px;display:flex;align-items:center;width:fit-content}
+  .ans .en{font-size:17px;font-weight:600;margin:4px 0 2px}
+  .ans .pt{color:var(--muted)}
+  .write #wrongOnly,.write #grade{display:none}
   @media print{.dock,.guide{display:none}.q{break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
   <a class="back" href="index.html">← 영어 단어 학습실</a>
-  <h1>to부정사 · it 용법 문법 연습</h1>
+  <h1>영어 문법 연습</h1>
   <p id="intro"></p>
   <div class="tabs" role="tablist">
     <button role="tab" data-set="to">to 용법 · 50문제</button>
     <button role="tab" data-set="it">it 용법 · 30문제</button>
+    <button role="tab" data-set="wr">영작 · 100문제</button>
+    <button role="tab" data-set="mx">관사·s·시제 · 50문제</button>
   </div>
 </header>
 <main id="main">
@@ -199,6 +208,170 @@ const IT_DATA = [
   {s:'[It] is boring to wait for the bus.', a:'F', t:'버스를 기다리는 것은 지루하다.', e:'진짜 주어는 to wait for the bus → 가주어'},
 ];
 
+// 영작 100문제 — c: A(관사) S(s/es) T(시제), k: 우리말, a: 모범 답안, h: 단어 힌트, p: 포인트
+const WR_DATA = [
+  // 관사
+  {c:'A', k:'나는 사과 한 개를 먹었다.', a:'I ate an apple.', p:'apple은 모음 소리(애)로 시작 → an'},
+  {c:'A', k:'그녀는 선생님이다.', a:'She is a teacher.', p:'직업 앞에는 a/an'},
+  {c:'A', k:'그는 우산이 하나 있다.', a:'He has an umbrella.', p:'umbrella는 모음 소리(엄)로 시작 → an'},
+  {c:'A', k:'문 좀 열어 줄래?', a:'Can you open the door?', p:'서로 알고 있는 그 문 → the'},
+  {c:'A', k:'해는 동쪽에서 뜬다.', a:'The sun rises in the east.', h:'뜨다 rise, 동쪽 east', p:'하나뿐인 것(해, 달, 하늘)과 방향 앞 → the'},
+  {c:'A', k:'나는 매일 아침을 먹는다.', a:'I eat breakfast every day.', p:'식사 이름(breakfast, lunch, dinner) 앞에는 아무것도 안 붙임'},
+  {c:'A', k:'우리는 버스를 타고 학교에 간다.', a:'We go to school by bus.', p:'by + 교통수단, go to school(공부하러) → 안 붙임'},
+  {c:'A', k:'나는 피아노를 친다.', a:'I play the piano.', p:'악기 연주 → the'},
+  {c:'A', k:'그는 축구를 한다.', a:'He plays soccer.', p:'운동 경기 이름 → 안 붙임'},
+  {c:'A', k:'나는 개 한 마리를 봤다. 그 개는 컸다.', a:'I saw a dog. The dog was big.', p:'처음 말할 때 a, 다시 말할 때 the'},
+  {c:'A', k:'이것은 오렌지다.', a:'This is an orange.', p:'orange는 모음 소리(오)로 시작 → an'},
+  {c:'A', k:'그는 한 시간 동안 기다렸다.', a:'He waited for an hour.', p:'hour는 h 소리가 나지 않고 "아워"로 시작 → an'},
+  {c:'A', k:'달이 밝다.', a:'The moon is bright.', h:'밝은 bright', p:'하나뿐인 달 → the'},
+  {c:'A', k:'나는 일주일에 한 번 수영한다.', a:'I swim once a week.', p:'"~마다, ~에" 뜻의 a (a week = 일주일에)'},
+  {c:'A', k:'그녀는 바이올린을 켠다.', a:'She plays the violin.', p:'악기 연주 → the'},
+  {c:'A', k:'칠판을 봐.', a:'Look at the board.', h:'칠판 board', p:'교실에서 다 아는 그 칠판 → the'},
+  {c:'A', k:'나는 코끼리를 그렸다.', a:'I drew an elephant.', p:'elephant는 모음 소리(엘)로 시작 → an'},
+  {c:'A', k:'그는 정직한 소년이다.', a:'He is an honest boy.', h:'정직한 honest', p:'honest는 h 소리가 나지 않고 "아니스트"로 시작 → an'},
+  {c:'A', k:'그녀는 교복을 입고 있다.', a:'She is wearing a uniform.', h:'교복 uniform', p:'uniform은 u로 시작해도 "유" 소리(자음 소리) → a'},
+  {c:'A', k:'나는 점심으로 샌드위치를 먹었다.', a:'I had a sandwich for lunch.', p:'샌드위치 하나 → a, 식사 이름 lunch → 안 붙임'},
+  {c:'A', k:'그는 우리 반에서 키가 가장 크다.', a:'He is the tallest in my class.', p:'가장 ~한(최상급) 앞 → the'},
+  {c:'A', k:'나는 영어를 좋아한다.', a:'I like English.', p:'과목·언어 이름 → 안 붙임'},
+  {c:'A', k:'하늘이 파랗다.', a:'The sky is blue.', p:'하나뿐인 하늘 → the'},
+  {c:'A', k:'우리 아빠는 경찰관이다.', a:'My dad is a police officer.', h:'경찰관 police officer', p:'직업 앞 → a'},
+  {c:'A', k:'나는 한 달에 책 두 권을 읽는다.', a:'I read two books a month.', p:'a month = 한 달에, 두 권이니까 books'},
+  {c:'A', k:'창문 좀 닫아 줘.', a:'Please close the window.', p:'서로 알고 있는 그 창문 → the'},
+  {c:'A', k:'나는 고양이를 좋아한다. (고양이라는 동물 전체)', a:'I like cats.', p:'어떤 종류 전체를 말할 때 → 관사 없이 복수형'},
+  {c:'A', k:'그녀는 재미있는 이야기를 해 주었다.', a:'She told an interesting story.', h:'재미있는 interesting', p:'interesting이 모음 소리(인)로 시작 → an. 관사는 바로 뒤 단어 소리로 정해요'},
+  {c:'A', k:'우리 엄마는 친절한 사람이다.', a:'My mom is a kind person.', p:'사람 한 명 → a'},
+  {c:'A', k:'우리는 7시에 저녁을 먹는다.', a:'We eat dinner at seven.', p:'식사 이름 → 안 붙임'},
+  {c:'A', k:'나는 어제 영화를 봤다. 그 영화는 재미있었다.', a:'I watched a movie yesterday. The movie was fun.', p:'처음 a, 다시 말할 때 the'},
+  {c:'A', k:'그는 대학생이다.', a:'He is a university student.', h:'대학생 university student', p:'university는 "유" 소리(자음 소리) → a'},
+  {c:'A', k:'나는 밤에 잔다.', a:'I sleep at night.', p:'at night → 안 붙임'},
+  // s / es
+  {c:'S', k:'나는 연필이 세 자루 있다.', a:'I have three pencils.', p:'둘 이상 → 복수형 -s'},
+  {c:'S', k:'그녀는 상자가 두 개 있다.', a:'She has two boxes.', p:'x로 끝나는 명사 → -es (boxes)'},
+  {c:'S', k:'그는 매일 TV를 본다.', a:'He watches TV every day.', p:'주어가 3인칭 단수(he), ch로 끝나는 동사 → -es'},
+  {c:'S', k:'내 여동생은 9시에 잔다.', a:'My sister goes to bed at nine.', p:'3인칭 단수 + o로 끝나는 동사 → -es (goes)'},
+  {c:'S', k:'우리 엄마는 버스를 기다리신다.', a:'My mom waits for the bus.', p:'3인칭 단수 → -s'},
+  {c:'S', k:'나는 매일 이를 닦는다.', a:'I brush my teeth every day.', p:'주어가 I → 동사에 안 붙임. tooth의 복수형은 teeth(불규칙)'},
+  {c:'S', k:'그는 매일 이를 닦는다.', a:'He brushes his teeth every day.', p:'3인칭 단수 + sh로 끝나는 동사 → -es'},
+  {c:'S', k:'아이들이 공원에서 놀고 있다.', a:'The children are playing in the park.', p:'child의 복수형은 children(불규칙, s 안 붙임)'},
+  {c:'S', k:'나는 책을 다섯 권 샀다.', a:'I bought five books.', p:'둘 이상 → -s'},
+  {c:'S', k:'그녀는 영어를 공부한다.', a:'She studies English.', p:'자음 + y로 끝나는 동사 → y를 i로 바꾸고 -es (studies)'},
+  {c:'S', k:'나무에 새가 두 마리 있다.', a:'There are two birds in the tree.', p:'둘 이상 → -s, There are + 복수'},
+  {c:'S', k:'그 아기는 많이 운다.', a:'The baby cries a lot.', p:'자음 + y → ies (cries)'},
+  {c:'S', k:'우리 아빠는 세차를 하신다.', a:'My dad washes the car.', h:'닦다 wash', p:'3인칭 단수 + sh로 끝남 → -es'},
+  {c:'S', k:'나는 토마토를 좋아한다.', a:'I like tomatoes.', p:'자음 + o로 끝나는 명사 → -es (tomatoes). 주어 I라서 like에는 안 붙임'},
+  {c:'S', k:'그는 숙제를 한다.', a:'He does his homework.', p:'do → does. homework는 셀 수 없어서 s 안 붙임'},
+  {c:'S', k:'Tom은 개를 한 마리 키운다.', a:'Tom has a dog.', p:'have의 3인칭 단수형은 has(불규칙)'},
+  {c:'S', k:'우리 할머니는 시골에 사신다.', a:'My grandma lives in the country.', h:'시골 the country', p:'3인칭 단수 → -s'},
+  {c:'S', k:'그들은 학교에 걸어간다.', a:'They walk to school.', p:'주어가 they(복수) → 동사에 안 붙임'},
+  {c:'S', k:'나는 컵이 세 개 필요하다.', a:'I need three cups.', p:'둘 이상 → -s'},
+  {c:'S', k:'나는 버스 두 대를 봤다.', a:'I saw two buses.', p:'s로 끝나는 명사 → -es (buses)'},
+  {c:'S', k:'그녀는 매일 아침 우유를 마신다.', a:'She drinks milk every morning.', p:'3인칭 단수 → drinks. milk는 셀 수 없어서 안 붙임'},
+  {c:'S', k:'나는 감자를 네 개 샀다.', a:'I bought four potatoes.', p:'자음 + o로 끝나는 명사 → -es'},
+  {c:'S', k:'그는 피아노를 잘 친다.', a:'He plays the piano well.', p:'모음 + y(ay)로 끝나면 그냥 -s (plays)'},
+  {c:'S', k:'우리 형은 일찍 일어난다.', a:'My brother gets up early.', p:'3인칭 단수 → -s'},
+  {c:'S', k:'내 친구들은 축구를 좋아한다.', a:'My friends like soccer.', p:'friends(복수 명사 -s) → 주어가 복수라 like에는 안 붙임'},
+  {c:'S', k:'그녀는 문을 닫는다.', a:'She closes the door.', p:'e로 끝나는 동사는 -s만 (closes)'},
+  {c:'S', k:'상자 안에 공이 여섯 개 있다.', a:'There are six balls in the box.', p:'둘 이상 → -s'},
+  {c:'S', k:'그 가게는 9시에 문을 연다.', a:'The store opens at nine.', p:'the store = 3인칭 단수 → -s'},
+  {c:'S', k:'나는 물을 많이 마신다.', a:'I drink a lot of water.', p:'주어 I → 안 붙임. water는 셀 수 없음 → 안 붙임'},
+  {c:'S', k:'내 남동생은 장난감 자동차가 많다.', a:'My little brother has many toy cars.', p:'has(3인칭 단수), many 뒤 → 복수형 cars'},
+  {c:'S', k:'그는 일요일마다 아빠를 도와드린다.', a:'He helps his dad on Sundays.', p:'3인칭 단수 → -s, "일요일마다"는 Sundays'},
+  {c:'S', k:'나는 친구가 두 명 있다.', a:'I have two friends.', p:'둘 이상 → -s'},
+  {c:'S', k:'그녀는 사진을 많이 찍는다.', a:'She takes many pictures.', p:'takes(3인칭 단수), many 뒤 → pictures'},
+  // 시제
+  {c:'T', k:'나는 어제 축구를 했다.', a:'I played soccer yesterday.', p:'과거 → 동사 + -ed'},
+  {c:'T', k:'나는 내일 할머니 댁에 갈 것이다.', a:'I will visit my grandma tomorrow.', p:'미래 → will + 동사원형'},
+  {c:'T', k:'그녀는 지금 책을 읽고 있다.', a:'She is reading a book now.', p:'지금 ~하고 있다 → be동사 + -ing (현재진행형)'},
+  {c:'T', k:'우리는 지난주에 영화를 봤다.', a:'We watched a movie last week.', p:'과거 → watched'},
+  {c:'T', k:'그는 매일 학교에 걸어간다.', a:'He walks to school every day.', p:'매일 하는 습관 → 현재 (3인칭 단수 -s)'},
+  {c:'T', k:'나는 다음 주에 부산에 갈 것이다.', a:'I will go to Busan next week.', p:'미래 → will go'},
+  {c:'T', k:'그들은 지금 점심을 먹고 있다.', a:'They are eating lunch now.', p:'현재진행형 → are eating'},
+  {c:'T', k:'나는 어젯밤에 일찍 잤다.', a:'I went to bed early last night.', p:'go의 과거형은 went(불규칙)'},
+  {c:'T', k:'엄마는 저녁을 요리하고 계신다.', a:'Mom is cooking dinner.', p:'현재진행형 → is cooking'},
+  {c:'T', k:'그는 어제 학교에 오지 않았다.', a:'He didn\'t come to school yesterday.', p:'과거 부정 → didn\'t + 동사원형'},
+  {c:'T', k:'내일은 비가 올 것이다.', a:'It will rain tomorrow.', p:'날씨 비인칭주어 It + will rain'},
+  {c:'T', k:'나는 지난 토요일에 자전거를 탔다.', a:'I rode a bike last Saturday.', p:'ride의 과거형은 rode(불규칙)'},
+  {c:'T', k:'너는 지금 무엇을 하고 있니?', a:'What are you doing now?', p:'현재진행형 의문문 → What + are + you + -ing'},
+  {c:'T', k:'그녀는 어제 행복했다.', a:'She was happy yesterday.', p:'be동사 과거 → was'},
+  {c:'T', k:'우리는 내일 공원에서 놀 것이다.', a:'We will play in the park tomorrow.', p:'미래 → will play'},
+  {c:'T', k:'나는 2년 전에 강아지를 키웠다.', a:'I had a puppy two years ago.', h:'강아지 puppy', p:'have의 과거형은 had'},
+  {c:'T', k:'그는 지금 TV를 보고 있지 않다.', a:'He is not watching TV now.', p:'현재진행형 부정 → is not + -ing'},
+  {c:'T', k:'나는 일요일마다 교회에 간다.', a:'I go to church every Sunday.', p:'반복되는 일 → 현재'},
+  {c:'T', k:'너는 어제 숙제를 했니?', a:'Did you do your homework yesterday?', p:'과거 의문문 → Did + 주어 + 동사원형'},
+  {c:'T', k:'나는 이번 여름에 수영을 배울 것이다.', a:'I will learn to swim this summer.', p:'미래 → will learn (to swim은 명사적 용법!)'},
+  {c:'T', k:'아기가 자고 있다.', a:'The baby is sleeping.', p:'현재진행형 → is sleeping'},
+  {c:'T', k:'우리는 작년에 제주도에 갔다.', a:'We went to Jeju Island last year.', p:'go의 과거형 went'},
+  {c:'T', k:'그녀는 내일 바쁠 것이다.', a:'She will be busy tomorrow.', p:'be동사의 미래 → will be'},
+  {c:'T', k:'그들은 어제 집에 있었다.', a:'They were at home yesterday.', p:'주어 they → be동사 과거 were'},
+  {c:'T', k:'나는 지금 음악을 듣고 있다.', a:'I am listening to music now.', p:'현재진행형 → am listening (listen to의 to는 전치사)'},
+  {c:'T', k:'그는 어젯밤에 편지를 썼다.', a:'He wrote a letter last night.', p:'write의 과거형 wrote'},
+  {c:'T', k:'너는 내일 무엇을 할 거니?', a:'What will you do tomorrow?', p:'미래 의문문 → What + will + 주어 + 동사원형'},
+  {c:'T', k:'우리 아빠는 아침에 커피를 드신다.', a:'My dad drinks coffee in the morning.', p:'습관 → 현재 (3인칭 단수 -s)'},
+  {c:'T', k:'나는 오늘 아침 7시에 일어났다.', a:'I got up at seven this morning.', p:'get의 과거형 got'},
+  {c:'T', k:'친구들이 운동장에서 달리고 있다.', a:'My friends are running on the playground.', h:'운동장 playground', p:'run → running (n을 하나 더 쓰고 -ing)'},
+  {c:'T', k:'나는 다시는 늦지 않을 것이다.', a:'I won\'t be late again.', p:'미래 부정 → will not(won\'t) + 동사원형'},
+  {c:'T', k:'그녀는 어제 그 소식을 들었다.', a:'She heard the news yesterday.', p:'hear의 과거형 heard. news는 s로 끝나도 단수!'},
+  {c:'T', k:'그는 다음 달에 열세 살이 될 것이다.', a:'He will be thirteen next month.', p:'미래 → will be'},
+  {c:'T', k:'나는 지금 숙제를 하고 있다.', a:'I am doing my homework now.', p:'현재진행형 → am doing'},
+];
+
+// 관사·s·시제 객관식 50문제 — c: A/S/T, a: 정답 키
+const MX_DATA = [
+  // 관사
+  {c:'A', s:'I have [___] cat.', a:'a', e:'고양이 한 마리, cat은 자음 소리 → a'},
+  {c:'A', s:'She is [___] artist.', a:'an', e:'artist는 모음 소리(아)로 시작 → an'},
+  {c:'A', s:'[___] sun is very hot.', a:'the', e:'하나뿐인 해 → the'},
+  {c:'A', s:'I play [___] guitar.', a:'the', e:'악기 연주 → the'},
+  {c:'A', s:'He ate [___] egg for breakfast.', a:'an', e:'egg는 모음 소리(에)로 시작 → an'},
+  {c:'A', s:'Look at [___] moon!', a:'the', e:'하나뿐인 달 → the'},
+  {c:'A', s:'I saw a bird. [___] bird was yellow.', a:'the', e:'앞에서 말한 그 새 → the'},
+  {c:'A', s:'My mom is [___] nurse.', a:'a', e:'직업, nurse는 자음 소리 → a'},
+  {c:'A', s:'I waited for [___] hour.', a:'an', e:'hour는 h 소리가 안 나고 "아워" → an'},
+  {c:'A', s:'He is [___] honest man.', a:'an', e:'honest는 h 소리가 안 나고 "아니스트" → an'},
+  {c:'A', s:'This is [___] useful book.', a:'a', e:'useful은 "유" 소리(자음 소리) → a'},
+  {c:'A', s:'I go to the library once [___] week.', a:'a', e:'a week = 일주일에 → a'},
+  {c:'A', s:'Please open [___] window.', a:'the', e:'서로 아는 그 창문 → the'},
+  {c:'A', s:'She has [___] old bike.', a:'an', e:'바로 뒤 old가 모음 소리(오) → an'},
+  {c:'A', s:'He is [___] tallest boy in my class.', a:'the', e:'최상급(가장 ~한) 앞 → the'},
+  {c:'A', s:'I want [___] ice cream.', a:'an', e:'ice는 모음 소리(아이) → an'},
+  {c:'A', s:'She is [___] university student.', a:'a', e:'university는 "유" 소리(자음 소리) → a'},
+  // s / es / 안 붙임
+  {c:'S', s:'I have two dog[__].', a:'s', e:'두 마리 → 복수 -s'},
+  {c:'S', s:'She watch[__] TV every day.', a:'es', e:'3인칭 단수 + ch로 끝남 → -es'},
+  {c:'S', s:'There are three box[__] on the desk.', a:'es', e:'x로 끝나는 명사 → -es'},
+  {c:'S', s:'I like[__] apples.', a:'x', e:'주어가 I → 동사에 안 붙임'},
+  {c:'S', s:'He play[__] soccer after school.', a:'s', e:'3인칭 단수, 모음 + y(ay) → 그냥 -s'},
+  {c:'S', s:'My dad wash[__] his car on Sundays.', a:'es', e:'3인칭 단수 + sh로 끝남 → -es'},
+  {c:'S', s:'They go[__] to school by bus.', a:'x', e:'주어가 they(복수) → 안 붙임'},
+  {c:'S', s:'My sister go[__] to bed at ten.', a:'es', e:'3인칭 단수 + o로 끝남 → goes'},
+  {c:'S', s:'I bought five tomato[__].', a:'es', e:'자음 + o로 끝나는 명사 → tomatoes'},
+  {c:'S', s:'He read[__] books every night.', a:'s', e:'3인칭 단수 → -s'},
+  {c:'S', s:'We have many class[__] today.', a:'es', e:'ss로 끝나는 명사 → classes'},
+  {c:'S', s:'She drink[__] milk every morning.', a:'s', e:'3인칭 단수 → -s'},
+  {c:'S', s:'I need some water[__].', a:'x', e:'water는 셀 수 없는 명사 → 안 붙임'},
+  {c:'S', s:'Tom fix[__] his bike.', a:'es', e:'3인칭 단수 + x로 끝남 → fixes'},
+  {c:'S', s:'The bird[__] are singing.', a:'s', e:'are가 있으니 복수 → birds'},
+  {c:'S', s:'You look[__] happy today.', a:'x', e:'주어가 you → 안 붙임'},
+  {c:'S', s:'My brother brush[__] his teeth.', a:'es', e:'3인칭 단수 + sh로 끝남 → brushes'},
+  // 시제
+  {c:'T', s:'I [played] baseball yesterday.', a:'past', e:'yesterday, -ed → 과거'},
+  {c:'T', s:'She [is singing] now.', a:'prog', e:'is + -ing, now → 진행형'},
+  {c:'T', s:'We [will go] to the zoo tomorrow.', a:'fut', e:'will + 동사원형 → 미래'},
+  {c:'T', s:'He [gets up] at seven every day.', a:'pres', e:'매일 하는 습관 → 현재'},
+  {c:'T', s:'They [watched] a movie last night.', a:'past', e:'last night, -ed → 과거'},
+  {c:'T', s:'I [am eating] dinner now.', a:'prog', e:'am + -ing → 진행형'},
+  {c:'T', s:'My mom [will cook] spaghetti tonight.', a:'fut', e:'will + 동사원형 → 미래'},
+  {c:'T', s:'The earth [goes] around the sun.', a:'pres', e:'변하지 않는 사실 → 현재'},
+  {c:'T', s:'She [was] sick yesterday.', a:'past', e:'is의 과거형 was → 과거'},
+  {c:'T', s:'Look! The dog [is running].', a:'prog', e:'is + -ing → 진행형'},
+  {c:'T', s:'It [will be] sunny tomorrow.', a:'fut', e:'will be → 미래'},
+  {c:'T', s:'I [like] chocolate.', a:'pres', e:'지금의 상태·좋아함 → 현재'},
+  {c:'T', s:'He [didn\'t come] to the party.', a:'past', e:'didn\'t + 동사원형 → 과거 부정'},
+  {c:'T', s:'We [are playing] a game.', a:'prog', e:'are + -ing → 진행형'},
+  {c:'T', s:'I [won\'t eat] fast food.', a:'fut', e:'won\'t = will not → 미래 부정'},
+  {c:'T', s:'My sister [has] long hair.', a:'pres', e:'have의 3인칭 단수 has → 현재'},
+];
+
 const SETS = {
   to:{key:'to-infinitive-50-v1', seed:20261209, data:TO_DATA, translate:true,
     labels:{N:'명사적 용법', A:'형용사적 용법', D:'부사적 용법', P:'전치사 to'}, order:['N','A','D','P'],
@@ -217,6 +390,22 @@ const SETS = {
       <li><b>비인칭주어</b> — <b>시간·날짜·요일·계절·날씨·거리·명암</b>을 말할 때. 해석하지 않음. <i><u>It</u> is Monday.</i> / <i><u>It</u> is raining.</i></li>
       <li><b>가주어</b> — 진짜 주어(to부정사)가 길어서 뒤로 보내고 그 자리에 It을 씀. 해석하지 않음. <i><u>It</u> is fun <b>to swim</b>.</i> = To swim is fun.</li>
       <li>헷갈리면 <b>to ~를 It 자리에 넣어 보세요</b>. 말이 되면 가주어, 안 되면 다른 용법이에요. 앞 문장에 가리키는 물건이 있으면 "그것"!</li></ul>`},
+  wr:{key:'writing-100-v1', seed:20261211, data:WR_DATA, mode:'write',
+    intro:'우리말을 보고 영어 문장을 직접 써 보세요. 관사, s/es, 시제 문제가 섞여 있어요. 채점은 하지 않고 <b>모범 답안 보기</b>로 스스로 확인해요.',
+    guide:`<h2>쓰기 전에 체크!</h2><ul>
+      <li><b>관사</b> — 처음 말하는 하나 → <b>a</b> / 모음 <b>소리</b>(아·에·이·오·어) 앞 → <b>an</b> (an hour, a uniform) / 서로 아는 것·하나뿐인 것·악기 → <b>the</b> / 식사·운동·과목·by bus → <b>안 붙임</b></li>
+      <li><b>s / es</b> — 둘 이상이면 명사에 -s, <b>s·x·sh·ch·o</b>로 끝나면 -es, 자음+y는 -ies. 주어가 <b>3인칭 단수</b>(he, she, it, Tom)이고 현재면 동사에도 -s/-es (has, does, goes)</li>
+      <li><b>시제</b> — 과거(-ed, went, was) / 현재(습관·사실) / 미래(will + 동사원형) / 진행형(am·is·are + -ing)</li>
+      <li>단어가 어려운 문제는 힌트가 있어요. 답은 여러 가지일 수 있으니 모범 답안과 뜻이 같으면 맞은 거예요.</li></ul>`},
+  mx:{key:'grammar-mix-50-v1', seed:20261212, data:MX_DATA,
+    labels:{a:'a', an:'an', the:'the', s:'-s', es:'-es', x:'안 붙임', past:'과거', pres:'현재', fut:'미래', prog:'진행형'},
+    opts:{A:['a','an','the'], S:['s','es','x'], T:['past','pres','fut','prog']},
+    groups:{A:'관사 (a / an / the)', S:'s / es / 안 붙임', T:'시제'}, gorder:['A','S','T'],
+    intro:'빈칸에 알맞은 관사, 붙일 꼬리(-s/-es/안 붙임), 밑줄 친 동사의 시제를 고르세요(객관식). 세 종류가 섞여 있어요.',
+    guide:`<h2>먼저 알아두기</h2><ul>
+      <li><b>관사</b> 문제 — 빈칸에 a / an / the 중 알맞은 것. 철자가 아니라 <b>바로 뒤 단어의 첫소리</b>로 a/an을 정해요.</li>
+      <li><b>s / es</b> 문제 — 단어 끝 빈칸에 -s / -es를 붙일지, 아예 안 붙일지. 주어(I, you, they는 안 붙임)와 셀 수 있는지 확인!</li>
+      <li><b>시제</b> 문제 — 밑줄 친 동사가 과거 / 현재 / 미래 / 진행형(am·is·are + -ing) 중 무엇인지.</li></ul>`},
 };
 
 function seeded(seed){return()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}}
@@ -229,6 +418,11 @@ for(const k in SETS){
   S.state.tr=S.state.tr||{};
 }
 
+const CAT={A:'관사',S:'s / es',T:'시제'};
+const optsOf=q=>S.opts?S.opts[q.c]:S.order;
+const groupOf=q=>S.groups?q.c:q.a;
+const gOrder=()=>S.gorder||S.order;
+const gName=k=>S.groups?S.groups[k]:S.labels[k];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
 const list=$('list');
@@ -239,22 +433,34 @@ function build(){
   $('intro').innerHTML=S.intro; $('guide').innerHTML=S.guide;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.set===cur));
   document.body.classList.remove('only-wrong'); $('wrongOnly').textContent='틀린 문제만 보기';
+  document.body.classList.toggle('write', S.mode==='write');
+  if(S.mode==='write'){
+    list.innerHTML=S.qs.map((q,n)=>`
+  <article class="q" id="q${q.id}">
+    <div class="q-head"><span class="num">${n+1}.</span><span class="ko">${esc(q.k)}</span><span class="tag">${CAT[q.c]}</span></div>
+    ${q.h?`<div class="hint">힌트: ${esc(q.h)}</div>`:''}
+    <textarea class="tr" rows="1" data-id="${q.id}" placeholder="영어로 써 보세요" lang="en" autocapitalize="sentences" spellcheck="false" style="margin-top:8px"></textarea>
+    <details class="ans"><summary>모범 답안 보기</summary><div class="en">${esc(q.a)}</div><div class="pt">${esc(q.p)}</div></details>
+  </article>`).join('');
+    S.qs.forEach(q=>{ const t=list.querySelector(`textarea[data-id="${q.id}"]`); if(S.state.tr[q.id]) t.value=S.state.tr[q.id]; });
+    render(); return;
+  }
   list.innerHTML=S.qs.map((q,n)=>`
   <article class="q" id="q${q.id}">
     <div class="q-head">
       <span class="num">${n+1}.</span>
-      <span class="sent">${esc(q.s).replace(/\[(\w+)\]/,'<u>$1</u>')}</span>
-      ${q.g&&cur==='to'?`<span class="tag">${q.g}</span>`:''}
+      <span class="sent">${esc(q.s).replace(/\[([^\]]+)\]/,'<u>$1</u>')}</span>
+      ${q.g&&cur==='to'?`<span class="tag">${q.g}</span>`:''}${q.c&&S.groups?`<span class="tag">${CAT[q.c]}</span>`:''}
     </div>
     <div class="opts" role="radiogroup" aria-label="${n+1}번 용법">
-      ${S.order.map(k=>`<label data-k="${k}"><input type="radio" name="r${q.id}" value="${k}">${S.labels[k]}</label>`).join('')}
+      ${optsOf(q).map(k=>`<label data-k="${k}"><input type="radio" name="r${q.id}" value="${k}">${S.labels[k]}</label>`).join('')}
     </div>
     ${S.translate?`<div class="tr-label">해석 (직접 쓰기 · 채점하지 않음)</div>
     <textarea class="tr" rows="1" data-id="${q.id}" placeholder="문장을 우리말로 해석해 보세요"></textarea>`:''}
     <div class="fb">
       <div class="res"></div>
       <div class="ex">${q.g&&cur==='it'?`[${q.g}] `:''}${esc(q.e)}</div>
-      <div class="model"><span>예시 해석</span>${esc(q.t)}</div>
+      ${q.t?`<div class="model"><span>예시 해석</span>${esc(q.t)}</div>`:''}
     </div>
   </article>`).join('');
   S.qs.forEach(q=>{
@@ -278,20 +484,22 @@ list.addEventListener('change',e=>{
 });
 list.addEventListener('input',e=>{
   if(!e.target.classList.contains('tr')) return;
-  S.state.tr[e.target.dataset.id]=e.target.value; save();
+  S.state.tr[e.target.dataset.id]=e.target.value; save(); if(S.mode==='write') updateProgress();
 });
 
 function score(){
-  let right=0; const by={}; S.order.forEach(k=>by[k]=[0,0]);
-  S.qs.forEach(q=>{by[q.a][1]++; if(S.state.ans[q.id]===q.a){right++;by[q.a][0]++;}});
+  let right=0; const by={}; gOrder().forEach(k=>by[k]=[0,0]);
+  S.qs.forEach(q=>{const g=groupOf(q); by[g][1]++; if(S.state.ans[q.id]===q.a){right++;by[g][0]++;}});
   return {right,by};
 }
 function updateProgress(){
   const n=S.qs.length;
+  if(S.mode==='write'){ $('progress').innerHTML=`영작 <b>${Object.values(S.state.tr).filter(v=>v.trim()).length}</b> / ${n} 씀`; return; }
   $('progress').innerHTML=S.state.graded ? `채점 완료 · <b>${score().right}</b> / ${n}` : `객관식 <b>${Object.keys(S.state.ans).length}</b> / ${n} 답함`;
 }
 function render(){
   const st=S.state, L=S.labels;
+  if(S.mode==='write'){ $('score').classList.remove('show'); updateProgress(); return; }
   S.qs.forEach(q=>{
     const el=$('q'+q.id);
     el.classList.toggle('graded',st.graded);
@@ -310,7 +518,7 @@ function render(){
     const {right,by}=score();
     sc.innerHTML=`<div class="big">${right} / ${S.qs.length}점</div>
       <div>${S.translate?'객관식만 채점했습니다. 해석은 각 문제의 예시 해석과 비교해 스스로 확인해 보세요.':'틀린 문제는 해설을 꼭 읽어 보세요.'}</div>
-      <table>${S.order.map(k=>`<tr><td>${L[k]}</td><td><b>${by[k][0]}</b> / ${by[k][1]}</td></tr>`).join('')}</table>`;
+      <table>${gOrder().map(k=>`<tr><td>${gName(k)}</td><td><b>${by[k][0]}</b> / ${by[k][1]}</td></tr>`).join('')}</table>`;
     sc.classList.add('show');
   } else sc.classList.remove('show');
   updateProgress();
@@ -323,7 +531,7 @@ $('grade').onclick=async()=>{
   $('score').scrollIntoView({behavior:'smooth'});
 };
 $('reset').onclick=async()=>{
-  if(!await ask(S.translate?'답과 해석을 모두 지우고 처음부터 다시 풀까요?':'답을 모두 지우고 처음부터 다시 풀까요?')) return;
+  if(!await ask(S.mode==='write'?'쓴 영작을 모두 지우고 처음부터 다시 쓸까요?':S.translate?'답과 해석을 모두 지우고 처음부터 다시 풀까요?':'답을 모두 지우고 처음부터 다시 풀까요?')) return;
   S.state={ans:{},tr:{},graded:false}; save(); build(); window.scrollTo({top:0});
 };
 $('wrongOnly').onclick=e=>{
