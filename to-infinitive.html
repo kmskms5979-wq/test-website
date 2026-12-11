@@ -316,6 +316,7 @@ const WR_DATA = [
 ];
 
 // 관사·s·시제 객관식 50문제 — c: A/S/T, a: 정답 키
+const V=(b,s3,p,ing)=>[b,s3,p,'will '+b,'am '+ing,'is '+ing,'are '+ing,'was '+ing,'were '+ing];
 const MX_DATA = [
   // 관사
   {c:'A', s:'I have [___] cat.', a:'a', e:'고양이 한 마리, cat은 자음 소리 → a'},
@@ -354,22 +355,23 @@ const MX_DATA = [
   {c:'S', s:'You look[__] happy today.', a:'x', e:'주어가 you → 안 붙임'},
   {c:'S', s:'My brother brush[__] his teeth.', a:'es', e:'3인칭 단수 + sh로 끝남 → brushes'},
   // 시제
-  {c:'T', s:'I [played] baseball yesterday.', a:'past', e:'yesterday, -ed → 과거'},
-  {c:'T', s:'She [is singing] now.', a:'prog', e:'is + -ing, now → 진행형'},
-  {c:'T', s:'We [will go] to the zoo tomorrow.', a:'fut', e:'will + 동사원형 → 미래'},
-  {c:'T', s:'He [gets up] at seven every day.', a:'pres', e:'매일 하는 습관 → 현재'},
-  {c:'T', s:'They [watched] a movie last night.', a:'past', e:'last night, -ed → 과거'},
-  {c:'T', s:'I [am eating] dinner now.', a:'prog', e:'am + -ing → 진행형'},
-  {c:'T', s:'My mom [will cook] spaghetti tonight.', a:'fut', e:'will + 동사원형 → 미래'},
-  {c:'T', s:'The earth [goes] around the sun.', a:'pres', e:'변하지 않는 사실 → 현재'},
-  {c:'T', s:'She [was] sick yesterday.', a:'past', e:'is의 과거형 was → 과거'},
-  {c:'T', s:'Look! The dog [is running].', a:'prog', e:'is + -ing → 진행형'},
-  {c:'T', s:'It [will be] sunny tomorrow.', a:'fut', e:'will be → 미래'},
-  {c:'T', s:'I [like] chocolate.', a:'pres', e:'지금의 상태·좋아함 → 현재'},
-  {c:'T', s:'He [didn\'t come] to the party.', a:'past', e:'didn\'t + 동사원형 → 과거 부정'},
-  {c:'T', s:'We [are playing] a game.', a:'prog', e:'are + -ing → 진행형'},
-  {c:'T', s:'I [won\'t eat] fast food.', a:'fut', e:'won\'t = will not → 미래 부정'},
-  {c:'T', s:'My sister [has] long hair.', a:'pres', e:'have의 3인칭 단수 has → 현재'},
+  // 시제: 동사 형태 9개 중 고르기 — V(동사원형, 3인칭단수, 과거, -ing)
+  {c:'T', s:'I [___] baseball yesterday. (play)', v:V('play','plays','played','playing'), a:'played', e:'yesterday(어제) → 과거 played'},
+  {c:'T', s:'Look! She [___] now. (sing)', v:V('sing','sings','sang','singing'), a:'is singing', e:'Look!, now → 현재진행형. 주어 she → is singing'},
+  {c:'T', s:'We [___] to the zoo tomorrow. (go)', v:V('go','goes','went','going'), a:'will go', e:'tomorrow(내일) → 미래 will + 동사원형'},
+  {c:'T', s:'He [___] up at seven every day. (get)', v:V('get','gets','got','getting'), a:'gets', e:'every day(매일, 습관) → 현재. 주어 he(3인칭 단수) → gets'},
+  {c:'T', s:'They [___] a movie last night. (watch)', v:V('watch','watches','watched','watching'), a:'watched', e:'last night(어젯밤) → 과거 watched'},
+  {c:'T', s:'I [___] dinner now. (eat)', v:V('eat','eats','ate','eating'), a:'am eating', e:'now → 현재진행형. 주어 I → am eating'},
+  {c:'T', s:'My mom [___] spaghetti tomorrow. (cook)', v:V('cook','cooks','cooked','cooking'), a:'will cook', e:'tomorrow → 미래 will cook'},
+  {c:'T', s:'The earth [___] around the sun. (go)', v:V('go','goes','went','going'), a:'goes', e:'변하지 않는 사실 → 현재. 주어 the earth(3인칭 단수) → goes'},
+  {c:'T', s:'A: What were you doing at nine last night? B: I [___] a letter. (write)', v:V('write','writes','wrote','writing'), a:'was writing', e:'"그때 뭐 하고 있었어?"에 대한 답 → 과거진행형. 주어 I → was writing'},
+  {c:'T', s:'Look! The dogs [___] in the park. (run)', v:V('run','runs','ran','running'), a:'are running', e:'Look! → 현재진행형. 주어 the dogs(복수) → are running'},
+  {c:'T', s:'I [___] chocolate very much. (like)', v:V('like','likes','liked','liking'), a:'like', e:'지금 좋아하는 것 → 현재. 주어 I → 동사원형 like (like는 진행형으로 잘 안 써요)'},
+  {c:'T', s:'My sister [___] long hair. (have)', v:V('have','has','had','having'), a:'has', e:'지금의 상태 → 현재. 주어 my sister(3인칭 단수) → has'},
+  {c:'T', s:'My friends [___] to school together every day. (walk)', v:V('walk','walks','walked','walking'), a:'walk', e:'every day → 현재. 주어 my friends(복수) → walk'},
+  {c:'T', s:'Tom [___] me a letter two days ago. (send)', v:V('send','sends','sent','sending'), a:'sent', e:'two days ago(이틀 전) → 과거 sent'},
+  {c:'T', s:'I [___] my grandma next Sunday. (visit)', v:V('visit','visits','visited','visiting'), a:'will visit', e:'next Sunday(다음 주 일요일) → 미래 will visit'},
+  {c:'T', s:'A: What were your brothers doing then? B: They [___] their bikes. (ride)', v:V('ride','rides','rode','riding'), a:'were riding', e:'"그때 뭐 하고 있었어?"에 대한 답 → 과거진행형. 주어 they → were riding'},
 ];
 
 const SETS = {
@@ -398,14 +400,14 @@ const SETS = {
       <li><b>시제</b> — 과거(-ed, went, was) / 현재(습관·사실) / 미래(will + 동사원형) / 진행형(am·is·are + -ing)</li>
       <li>단어가 어려운 문제는 힌트가 있어요. 답은 여러 가지일 수 있으니 모범 답안과 뜻이 같으면 맞은 거예요.</li></ul>`},
   mx:{key:'grammar-mix-50-v1', seed:20261212, data:MX_DATA,
-    labels:{a:'a', an:'an', the:'the', s:'-s', es:'-es', x:'안 붙임', past:'과거', pres:'현재', fut:'미래', prog:'진행형'},
-    opts:{A:['a','an','the'], S:['s','es','x'], T:['past','pres','fut','prog']},
+    labels:{a:'a', an:'an', the:'the', s:'-s', es:'-es', x:'안 붙임'},
+    opts:{A:['a','an','the'], S:['s','es','x']},
     groups:{A:'관사 (a / an / the)', S:'s / es / 안 붙임', T:'시제'}, gorder:['A','S','T'],
-    intro:'빈칸에 알맞은 관사, 붙일 꼬리(-s/-es/안 붙임), 밑줄 친 동사의 시제를 고르세요(객관식). 세 종류가 섞여 있어요.',
+    intro:'빈칸에 알맞은 관사, 붙일 꼬리(-s/-es/안 붙임), 시제에 맞는 동사 형태를 고르세요(객관식). 세 종류가 섞여 있어요.',
     guide:`<h2>먼저 알아두기</h2><ul>
       <li><b>관사</b> 문제 — 빈칸에 a / an / the 중 알맞은 것. 철자가 아니라 <b>바로 뒤 단어의 첫소리</b>로 a/an을 정해요.</li>
       <li><b>s / es</b> 문제 — 단어 끝 빈칸에 -s / -es를 붙일지, 아예 안 붙일지. 주어(I, you, they는 안 붙임)와 셀 수 있는지 확인!</li>
-      <li><b>시제</b> 문제 — 밑줄 친 동사가 과거 / 현재 / 미래 / 진행형(am·is·are + -ing) 중 무엇인지.</li></ul>`},
+      <li><b>시제</b> 문제 — 괄호 속 동사를 알맞은 형태로 고르기 (예: watch / watches / watched / will watch / am·is·are watching / was·were watching). <b>시간 표현</b>(yesterday, now, tomorrow, every day)과 <b>주어</b>를 함께 보세요.</li></ul>`},
 };
 
 function seeded(seed){return()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}}
@@ -416,10 +418,12 @@ for(const k in SETS){
   S.state={ans:{},tr:{},graded:false};
   try{ S.state=JSON.parse(localStorage.getItem(S.key)||'null')||S.state; }catch(e){}
   S.state.tr=S.state.tr||{};
+  S.qs.forEach(q=>{ const a=S.state.ans[q.id]; if(a&&q.v&&!q.v.includes(a)) delete S.state.ans[q.id]; });
 }
 
 const CAT={A:'관사',S:'s / es',T:'시제'};
-const optsOf=q=>S.opts?S.opts[q.c]:S.order;
+const optsOf=q=>q.v||(S.opts?S.opts[q.c]:S.order);
+const lab=k=>(S.labels&&S.labels[k])||k;
 const groupOf=q=>S.groups?q.c:q.a;
 const gOrder=()=>S.gorder||S.order;
 const gName=k=>S.groups?S.groups[k]:S.labels[k];
@@ -453,7 +457,7 @@ function build(){
       ${q.g&&cur==='to'?`<span class="tag">${q.g}</span>`:''}${q.c&&S.groups?`<span class="tag">${CAT[q.c]}</span>`:''}
     </div>
     <div class="opts" role="radiogroup" aria-label="${n+1}번 용법">
-      ${optsOf(q).map(k=>`<label data-k="${k}"><input type="radio" name="r${q.id}" value="${k}">${S.labels[k]}</label>`).join('')}
+      ${optsOf(q).map(k=>`<label data-k="${k}"><input type="radio" name="r${q.id}" value="${k}">${lab(k)}</label>`).join('')}
     </div>
     ${S.translate?`<div class="tr-label">해석 (직접 쓰기 · 채점하지 않음)</div>
     <textarea class="tr" rows="1" data-id="${q.id}" placeholder="문장을 우리말로 해석해 보세요"></textarea>`:''}
@@ -465,7 +469,7 @@ function build(){
   </article>`).join('');
   S.qs.forEach(q=>{
     const a=S.state.ans[q.id];
-    if(a){const r=list.querySelector(`input[name=r${q.id}][value=${a}]`); if(r) r.checked=true;}
+    if(a){const r=list.querySelector(`input[name=r${q.id}][value="${a}"]`); if(r) r.checked=true;}
     const t=list.querySelector(`textarea[data-id="${q.id}"]`); if(t&&S.state.tr[q.id]) t.value=S.state.tr[q.id];
   });
   render();
@@ -477,7 +481,7 @@ list.addEventListener('change',e=>{
   if(S.state.graded){ // 채점 후에는 답 변경 불가
     e.target.checked=false;
     const prev=S.state.ans[id];
-    if(prev) list.querySelector(`input[name=${e.target.name}][value=${prev}]`).checked=true;
+    if(prev) list.querySelector(`input[name=${e.target.name}][value="${prev}"]`).checked=true;
     return;
   }
   S.state.ans[id]=e.target.value; save(); updateProgress();
@@ -508,9 +512,9 @@ function render(){
     if(!st.graded) return;
     const ok=st.ans[q.id]===q.a;
     el.classList.add(ok?'right':'wrong');
-    el.querySelector(`label[data-k=${q.a}]`).classList.add('correct');
-    el.querySelector('.res').textContent = ok ? `정답! ${L[q.a]}`
-      : `오답 — 정답: ${L[q.a]}${st.ans[q.id]?` (내 답: ${L[st.ans[q.id]]})`:' (답하지 않음)'}`;
+    el.querySelector(`label[data-k="${q.a}"]`).classList.add('correct');
+    el.querySelector('.res').textContent = ok ? `정답! ${lab(q.a)}`
+      : `오답 — 정답: ${lab(q.a)}${st.ans[q.id]?` (내 답: ${lab(st.ans[q.id])})`:' (답하지 않음)'}`;
   });
   const sc=$('score');
   $('wrongOnly').hidden=!st.graded; $('grade').hidden=st.graded;
